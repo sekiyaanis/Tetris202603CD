@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テトリス</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #eee;
+    }
+
+    #game-container {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    #board-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: #e94560;
+      text-shadow: 0 0 10px #e9456088;
+    }
+
+    canvas {
+      border: 2px solid #e94560;
+      box-shadow: 0 0 20px #e9456055, inset 0 0 20px #00000055;
+      background: #0f0f23;
+    }
+
+    #side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 140px;
+    }
+
+    .panel-box {
+      background: #16213e;
+      border: 1px solid #e9456066;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .panel-box h3 {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #e94560;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .panel-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    #next-canvas {
+      background: #0f0f23;
+      border: none;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #controls {
+      font-size: 0.78rem;
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    #controls span {
+      color: #e94560;
+      font-weight: bold;
+    }
+
+    #message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #00000099;
+      border: 2px solid #e94560;
+      border-radius: 12px;
+      padding: 30px 40px;
+      text-align: center;
+      display: none;
+      z-index: 10;
+    }
+
+    #message h2 {
+      font-size: 2rem;
+      color: #e94560;
+      margin-bottom: 12px;
+    }
+
+    #message p {
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    #message button {
+      background: #e94560;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      padding: 10px 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #message button:hover {
+      background: #c73652;
+    }
+
+    #board-canvas-wrapper {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div id="board-wrapper">
+      <h1>TETRIS</h1>
+      <div id="board-canvas-wrapper">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div id="message">
+          <h2 id="message-title">GAME OVER</h2>
+          <p id="message-body">スコア: <span id="final-score">0</span></p>
+          <button id="restart-btn">もう一度</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="side-panel">
+      <div class="panel-box">
+        <h3>スコア</h3>
+        <div class="panel-value" id="score-display">0</div>
+      </div>
+      <div class="panel-box">
+        <h3>レベル</h3>
+        <div class="panel-value" id="level-display">1</div>
+      </div>
+      <div class="panel-box">
+        <h3>ライン</h3>
+        <div class="panel-value" id="lines-display">0</div>
+      </div>
+      <div class="panel-box">
+        <h3>NEXT</h3>
+        <canvas id="next-canvas" width="120" height="120"></canvas>
+      </div>
+      <div class="panel-box" id="controls">
+        <h3>操作</h3>
+        <span>←→</span> 移動<br>
+        <span>↑ / Z</span> 回転<br>
+        <span>↓</span> ソフトドロップ<br>
+        <span>Space</span> ハードドロップ<br>
+        <span>P</span> 一時停止
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
